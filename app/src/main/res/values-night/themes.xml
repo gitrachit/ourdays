@@ -1,0 +1,10 @@
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/scene_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/hill_front</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/rose</item>
+        <item name="android:colorPrimary">@color/ink</item>
+    </style>
+</resources>

@@ -1,0 +1,5 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/sky" />
+    <item android:gravity="top|fill_horizontal" android:top="56dp" android:drawable="@drawable/scene_clouds" />
+    <item android:gravity="bottom|fill_horizontal" android:drawable="@drawable/scene_hills" />
+</layer-list>

@@ -1,0 +1,16 @@
+<resources>
+    <color name="sky_top">#16213A</color>
+    <color name="sky_mid">#26365A</color>
+    <color name="sky_low">#4A4E72</color>
+    <color name="cloud">#40C9D4F0</color>
+    <color name="hill_back">#34514B</color>
+    <color name="hill_mid">#28433E</color>
+    <color name="hill_front">#1D3430</color>
+    <color name="tree">#1A2E2A</color>
+    <color name="trunk">#2A2622</color>
+    <color name="ink">#F3EEE4</color>
+    <color name="soft">#B9C3D6</color>
+    <color name="rose">#F2A0B1</color>
+    <color name="card">#CC1E2A44</color>
+    <color name="field">#FF2A3756</color>
+</resources>

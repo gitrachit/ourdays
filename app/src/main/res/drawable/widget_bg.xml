@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/widget_sky" />
+    <item android:gravity="bottom|fill_horizontal" android:drawable="@drawable/widget_hills" />
+</layer-list>

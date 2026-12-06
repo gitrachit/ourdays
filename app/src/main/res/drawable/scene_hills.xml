@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="210dp"
+    android:viewportWidth="360" android:viewportHeight="210">
+    <path android:fillColor="@color/hill_back"
+        android:pathData="M0,92 C60,58 120,70 180,86 C240,102 300,58 360,74 L360,210 L0,210 Z" />
+    <path android:fillColor="@color/hill_mid"
+        android:pathData="M0,134 C80,102 150,124 220,118 C280,112 320,96 360,106 L360,210 L0,210 Z" />
+    <!-- lone tree on the middle hill -->
+    <path android:fillColor="@color/trunk" android:pathData="M268,96 h4 v18 h-4 z" />
+    <path android:fillColor="@color/tree"
+        android:pathData="M270,74 m-15,6 a15,13 0 1,0 30,0 a15,13 0 1,0 -30,0 z M262,72 a10,9 0 1,0 18,-4 a10,9 0 1,0 -18,4 z" />
+    <path android:fillColor="@color/hill_front"
+        android:pathData="M0,170 C90,144 200,176 360,152 L360,210 L0,210 Z" />
+</vector>
