@@ -13,4 +13,5 @@
     <color name="rose">#E0788E</color>
     <color name="card">#D9FFFFFF</color>
     <color name="field">#FFFFFFFF</color>
+    <color name="cell">#73FFFFFF</color>
 </resources>

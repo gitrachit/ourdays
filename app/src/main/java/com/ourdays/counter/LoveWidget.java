@@ -17,9 +17,7 @@ public class LoveWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
-        RemoteViews v = build(ctx);
-        for (int id : ids) mgr.updateAppWidget(id, v);
-        scheduleNext(ctx);
+        updateAll(ctx);
     }
 
     @Override
@@ -36,18 +34,26 @@ public class LoveWidget extends AppWidgetProvider {
     }
 
     @Override
-    public void onDisabled(Context ctx) {
-        AlarmManager am = ctx.getSystemService(AlarmManager.class);
-        if (am != null) am.cancel(tickIntent(ctx));
+    public void onDisabled(Context ctx) { cancelIfUnused(ctx); }
+
+    static int[] ids(Context ctx, Class<?> cls) {
+        int[] ids = AppWidgetManager.getInstance(ctx).getAppWidgetIds(new ComponentName(ctx, cls));
+        return ids == null ? new int[0] : ids;
     }
 
+    /** Refresh every small and long widget, then book the next day-tick. */
     static void updateAll(Context ctx) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-        int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, LoveWidget.class));
-        if (ids == null || ids.length == 0) return;
-        RemoteViews v = build(ctx);
-        for (int id : ids) mgr.updateAppWidget(id, v);
-        scheduleNext(ctx);
+        int[] small = ids(ctx, LoveWidget.class), wide = ids(ctx, LoveWideWidget.class);
+        if (small.length > 0) { RemoteViews v = build(ctx); for (int id : small) mgr.updateAppWidget(id, v); }
+        if (wide.length > 0) { RemoteViews v = LoveWideWidget.build(ctx); for (int id : wide) mgr.updateAppWidget(id, v); }
+        if (small.length + wide.length > 0) scheduleNext(ctx);
+    }
+
+    static void cancelIfUnused(Context ctx) {
+        if (ids(ctx, LoveWidget.class).length + ids(ctx, LoveWideWidget.class).length > 0) return;
+        AlarmManager am = ctx.getSystemService(AlarmManager.class);
+        if (am != null) am.cancel(tickIntent(ctx));
     }
 
     static RemoteViews build(Context ctx) {
@@ -76,7 +82,13 @@ public class LoveWidget extends AppWidgetProvider {
         if (am == null) return;
         LocalDateTime next = Love.nextDayTick(Love.start(ctx), LocalDateTime.now());
         long at = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() + 2000;
-        am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
+        boolean exact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+        try {
+            if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tickIntent(ctx));
+            else am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
+        } catch (SecurityException e) {
+            am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
+        }
     }
 
     private static PendingIntent tickIntent(Context ctx) {

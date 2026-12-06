@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
@@ -122,5 +123,26 @@ final class Love {
         if (toMark < toMonth) return "day " + num(nextMark) + " " + when(toMark);
         String label = nextMonth % 12 == 0 ? ordinal(nextMonth / 12) + " anniversary" : plural(nextMonth, "month");
         return label + " " + when(toMonth);
+    }
+
+    /** {full years, days since the last anniversary moment}. */
+    static long[] yearsDays(LocalDateTime start, LocalDateTime now) {
+        long y = ChronoUnit.YEARS.between(start, now);
+        long d = Duration.between(start.plusYears(y), now).toDays();
+        return new long[]{y, d};
+    }
+
+    /**
+     * A clock time zone whose "time of day" equals hours:minutes:seconds since the start moment.
+     * Lets the home-screen widget tick every second with a plain TextClock.
+     */
+    static String elapsedZone(LocalDateTime start) {
+        int localOff = ZonedDateTime.now().getOffset().getTotalSeconds();
+        int startTod = start.toLocalTime().toSecondOfDay();
+        int off = Math.floorMod(localOff - startTod, 86400);
+        if (off > 12 * 3600) off -= 86400;
+        char sign = off < 0 ? '-' : '+';
+        off = Math.abs(off);
+        return String.format(Locale.US, "GMT%c%02d:%02d", sign, off / 3600, (off % 3600) / 60);
     }
 }

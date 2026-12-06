@@ -7,9 +7,6 @@
     <!-- big cloud, right -->
     <path android:fillColor="@color/cloud"
         android:pathData="M214,58 a20,20 0 0,1 24,-20 a30,30 0 0,1 56,-4 a22,22 0 0,1 36,16 a16,16 0 0,1 2,32 h-102 a18,18 0 0,1 -16,-24 z" />
-    <!-- tiny wisp -->
-    <path android:fillColor="@color/cloud" android:fillAlpha="0.7"
-        android:pathData="M150,150 a10,10 0 0,1 14,-10 a14,14 0 0,1 26,2 a9,9 0 0,1 4,17 h-38 a8,8 0 0,1 -6,-9 z" />
     <!-- two distant birds -->
     <path android:strokeColor="@color/soft" android:strokeWidth="1.2" android:strokeAlpha="0.55"
         android:strokeLineCap="round" android:fillColor="#00000000"

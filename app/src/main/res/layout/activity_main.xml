@@ -199,7 +199,19 @@
                 android:layout_marginTop="10dp"
                 android:background="@drawable/field_bg"
                 android:stateListAnimator="@null"
-                android:text="Add widget to home screen"
+                android:text="Add small widget"
+                android:textAllCaps="false"
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/addWideWidget"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/field_bg"
+                android:stateListAnimator="@null"
+                android:text="Add long widget"
                 android:textAllCaps="false"
                 android:textColor="@color/ink"
                 android:textSize="15sp" />

@@ -86,14 +86,17 @@ public class MainActivity extends Activity {
             Toast.makeText(this, "Saved ♥", Toast.LENGTH_SHORT).show();
         });
 
-        findViewById(R.id.addWidget).setOnClickListener(v -> {
-            AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
-            if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
-                mgr.requestPinAppWidget(new ComponentName(this, LoveWidget.class), null, null);
-            } else {
-                Toast.makeText(this, "Long-press your home screen → Widgets → Our Days", Toast.LENGTH_LONG).show();
-            }
-        });
+        findViewById(R.id.addWidget).setOnClickListener(v -> pinWidget(LoveWidget.class));
+        findViewById(R.id.addWideWidget).setOnClickListener(v -> pinWidget(LoveWideWidget.class));
+    }
+
+    private void pinWidget(Class<?> cls) {
+        AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
+        if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
+            mgr.requestPinAppWidget(new ComponentName(this, cls), null, null);
+        } else {
+            Toast.makeText(this, "Long-press your home screen → Widgets → Our Days", Toast.LENGTH_LONG).show();
+        }
     }
 
     private void loadForm() {

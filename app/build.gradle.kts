@@ -10,12 +10,26 @@ android {
         applicationId = "com.ourdays.counter"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    // Fixed key so every new build installs as an update over the previous one.
+    signingConfigs {
+        create("ourdays") {
+            storeFile = file("ourdays.keystore")
+            storePassword = "ourdays123"
+            keyAlias = "ourdays"
+            keyPassword = "ourdays123"
+        }
     }
 
     buildTypes {
-        release { isMinifyEnabled = false }
+        debug { signingConfig = signingConfigs.getByName("ourdays") }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("ourdays")
+        }
     }
 
     compileOptions {
