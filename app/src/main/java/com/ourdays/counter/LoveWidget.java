@@ -59,7 +59,7 @@ public class LoveWidget extends AppWidgetProvider {
     static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_love);
         LocalDateTime start = Love.start(ctx), now = LocalDateTime.now();
-        v.setTextViewText(R.id.w_names, Love.names(ctx));
+        v.setTextViewText(R.id.w_names, "together since " + start.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.ENGLISH)));
         if (now.isBefore(start)) {
             long d = Love.days(now, start) + 1;
             v.setTextViewText(R.id.w_days, Love.num(d));
@@ -67,7 +67,7 @@ public class LoveWidget extends AppWidgetProvider {
         } else {
             long d = Love.days(start, now);
             v.setTextViewText(R.id.w_days, Love.num(d));
-            v.setTextViewText(R.id.w_label, d == 1 ? "day together ♥" : "days together ♥");
+            v.setTextViewText(R.id.w_label, d == 1 ? "day ♥" : "days ♥");
         }
         Intent open = new Intent(ctx, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(ctx, 0, open,
@@ -76,15 +76,18 @@ public class LoveWidget extends AppWidgetProvider {
         return v;
     }
 
-    /** Wake the widget the moment the day count changes (11:53 pm by default). */
+    /**
+     * Refresh the day count when it changes (11:53 pm). Uses a NON-wakeup alarm: if the phone is
+     * asleep it never wakes it; the update simply happens the moment the screen next turns on.
+     */
     static void scheduleNext(Context ctx) {
         AlarmManager am = ctx.getSystemService(AlarmManager.class);
         if (am == null) return;
         LocalDateTime next = Love.nextDayTick(Love.start(ctx), LocalDateTime.now());
-        long at = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() + 2000;
+        long at = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() + 1000;
         boolean exact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
         try {
-            if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tickIntent(ctx));
+            if (exact) am.setExact(AlarmManager.RTC, at, tickIntent(ctx));
             else am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
         } catch (SecurityException e) {
             am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));

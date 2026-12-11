@@ -9,7 +9,7 @@ import android.widget.RemoteViews;
 
 import java.time.LocalDateTime;
 
-/** The long 4×2 widget: names, "together since", and years · days · hours · mins · secs. */
+/** The long 4×2 widget: "together since", and years · days · hours · mins · secs. */
 public class LoveWideWidget extends AppWidgetProvider {
 
     @Override
@@ -23,7 +23,6 @@ public class LoveWideWidget extends AppWidgetProvider {
     static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_wide);
         LocalDateTime start = Love.start(ctx), now = LocalDateTime.now();
-        v.setTextViewText(R.id.w2_names, Love.names(ctx));
         v.setTextViewText(R.id.w2_since, Love.sinceText(start));
 
         long y = 0, d = 0;

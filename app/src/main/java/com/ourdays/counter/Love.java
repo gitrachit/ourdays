@@ -1,7 +1,6 @@
 package com.ourdays.counter;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -14,35 +13,20 @@ import java.util.Locale;
 final class Love {
     private Love() {}
 
-    // Defaults: Shiny & Rachit, 21 July 2026, 11:53 pm
+    // Fixed forever: Shiny & Rachit, 21 July 2025, 11:53 pm
     static final String DEFAULT_NAME1 = "Shiny";
     static final String DEFAULT_NAME2 = "Rachit";
-    static final LocalDateTime DEFAULT_START = LocalDateTime.of(2026, 7, 21, 23, 53);
+    static final LocalDateTime DEFAULT_START = LocalDateTime.of(2025, 7, 21, 23, 53);
 
     private static final int[] MARKS = {50, 100, 150, 200, 250, 300, 365, 400, 500, 600, 700, 730, 800, 900, 1000,
             1095, 1111, 1200, 1461, 1500, 1826, 2000, 2222, 2500, 3000, 3333, 3650, 4000, 5000, 6000, 7000, 7305,
             8000, 9000, 10000, 11111, 12000, 15000, 20000};
 
-    private static SharedPreferences prefs(Context c) {
-        return c.getSharedPreferences("love", Context.MODE_PRIVATE);
-    }
+    static String name1(Context c) { return DEFAULT_NAME1; }
+    static String name2(Context c) { return DEFAULT_NAME2; }
 
-    static String name1(Context c) { return prefs(c).getString("name1", DEFAULT_NAME1); }
-    static String name2(Context c) { return prefs(c).getString("name2", DEFAULT_NAME2); }
-
-    static LocalDateTime start(Context c) {
-        String s = prefs(c).getString("start", null);
-        if (s == null) return DEFAULT_START;
-        try { return LocalDateTime.parse(s); } catch (Exception e) { return DEFAULT_START; }
-    }
-
-    static void save(Context c, String n1, String n2, LocalDateTime start) {
-        prefs(c).edit()
-                .putString("name1", n1.trim())
-                .putString("name2", n2.trim())
-                .putString("start", start.withSecond(0).withNano(0).toString())
-                .apply();
-    }
+    /** Hard-coded: cannot be changed from the app. */
+    static LocalDateTime start(Context c) { return DEFAULT_START; }
 
     static String names(Context c) {
         String a = name1(c), b = name2(c);
