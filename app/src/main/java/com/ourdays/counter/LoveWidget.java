@@ -28,7 +28,8 @@ public class LoveWidget extends AppWidgetProvider {
                 || Intent.ACTION_TIME_CHANGED.equals(a)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(a)
                 || Intent.ACTION_DATE_CHANGED.equals(a)
-                || Intent.ACTION_BOOT_COMPLETED.equals(a)) {
+                || Intent.ACTION_BOOT_COMPLETED.equals(a)
+                || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
             updateAll(ctx);
         }
     }
@@ -59,7 +60,7 @@ public class LoveWidget extends AppWidgetProvider {
     static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_love);
         LocalDateTime start = Love.start(ctx), now = LocalDateTime.now();
-        v.setTextViewText(R.id.w_names, "together since " + start.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.ENGLISH)));
+        v.setTextViewText(R.id.w_names, "together since\n" + start.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.ENGLISH)));
         if (now.isBefore(start)) {
             long d = Love.days(now, start) + 1;
             v.setTextViewText(R.id.w_days, Love.num(d));
@@ -77,20 +78,20 @@ public class LoveWidget extends AppWidgetProvider {
     }
 
     /**
-     * Refresh the day count when it changes (11:53 pm). Uses a NON-wakeup alarm: if the phone is
-     * asleep it never wakes it; the update simply happens the moment the screen next turns on.
+     * Refresh years/days exactly when they change (11:53 pm), even if the phone is asleep or in
+     * Doze. This is one tiny wake-up per day; hours/minutes/seconds come from the system clock live.
      */
     static void scheduleNext(Context ctx) {
         AlarmManager am = ctx.getSystemService(AlarmManager.class);
         if (am == null) return;
         LocalDateTime next = Love.nextDayTick(Love.start(ctx), LocalDateTime.now());
-        long at = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() + 1000;
+        long at = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() + 500;
         boolean exact = android.os.Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
         try {
-            if (exact) am.setExact(AlarmManager.RTC, at, tickIntent(ctx));
-            else am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
+            if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tickIntent(ctx));
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tickIntent(ctx));
         } catch (SecurityException e) {
-            am.setWindow(AlarmManager.RTC, at, 60_000, tickIntent(ctx));
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tickIntent(ctx));
         }
     }
 

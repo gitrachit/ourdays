@@ -109,6 +109,13 @@ final class Love {
         return label + " " + when(toMonth);
     }
 
+    /** {years, months, days}: calendar months (a month completes on the 21st at 11:53 pm), 12 months = 1 year. */
+    static long[] yearsMonthsDays(LocalDateTime start, LocalDateTime now) {
+        long months = ChronoUnit.MONTHS.between(start, now);
+        long d = Duration.between(start.plusMonths(months), now).toDays();
+        return new long[]{months / 12, months % 12, d};
+    }
+
     /** {full years, days since the last anniversary moment}. */
     static long[] yearsDays(LocalDateTime start, LocalDateTime now) {
         long y = ChronoUnit.YEARS.between(start, now);

@@ -9,7 +9,7 @@ import android.widget.RemoteViews;
 
 import java.time.LocalDateTime;
 
-/** The long 4×2 widget: "together since", and years · days · hours · mins · secs. */
+/** The long 4×2 widget: "together since", and years · months · days · hours · mins · secs. */
 public class LoveWideWidget extends AppWidgetProvider {
 
     @Override
@@ -25,14 +25,16 @@ public class LoveWideWidget extends AppWidgetProvider {
         LocalDateTime start = Love.start(ctx), now = LocalDateTime.now();
         v.setTextViewText(R.id.w2_since, Love.sinceText(start));
 
-        long y = 0, d = 0;
+        long y = 0, m = 0, d = 0;
         if (!now.isBefore(start)) {
-            long[] yd = Love.yearsDays(start, now);
-            y = yd[0];
-            d = yd[1];
+            long[] ymd = Love.yearsMonthsDays(start, now);
+            y = ymd[0];
+            m = ymd[1];
+            d = ymd[2];
         }
-        v.setTextViewText(R.id.w2_years, Love.num(y));
-        v.setTextViewText(R.id.w2_days, Love.num(d));
+        v.setTextViewText(R.id.w2_years, Long.toString(y));
+        v.setTextViewText(R.id.w2_months, Long.toString(m));
+        v.setTextViewText(R.id.w2_days, Long.toString(d));
 
         // Hours / minutes / seconds tick live: each TextClock runs in a zone shifted by the start time.
         String zone = Love.elapsedZone(start);
